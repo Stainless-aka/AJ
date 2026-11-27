@@ -1,0 +1,515 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<style>body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
+</head>
+<body>
+<title>Grace &amp; Innocent</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jost:wght@200;300;400;500&family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;1,6..96,400;1,6..96,500&display=swap">
+<style>
+/* Layout: black-tie, cinematic. Full-bleed colour photos alternate with quiet black sections of thin, widely tracked gold type. Burnt orange used only for the italic "and" and focus. Single deliberate dark look. */
+:root{
+  --black:#0b0b0c; --black-2:#141416; --line:rgba(233,215,173,.28);
+  --gold:#e9d7ad; --gold-dim:#bfb39a; --muted:#8f8a80; --orange:#d4561c; --white:#ffffff;
+  --sans:"Jost","Futura","Century Gothic",system-ui,sans-serif;
+  --serif:"Bodoni Moda","Didot","Bodoni 72",Georgia,serif;
+  --gl:max(24px,env(safe-area-inset-left,0px)); --gr:max(24px,env(safe-area-inset-right,0px));
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{background:var(--black);overflow-x:clip}
+[hidden]{display:none!important}
+body{margin:0;background:var(--black);color:var(--gold);font-family:var(--sans);font-weight:300;font-size:16px;line-height:1.6;overflow-x:clip;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+:focus-visible{outline:1.5px solid var(--orange);outline-offset:4px}
+.wrap{max-width:760px;margin:0 auto;padding-left:var(--gl);padding-right:var(--gr);text-align:center}
+.sec{padding-block:88px}
+.k{font-size:.66rem;letter-spacing:.48em;text-transform:uppercase;font-weight:400;color:var(--gold-dim);padding-left:.48em}
+.rule{width:1px;height:56px;background:var(--gold);opacity:.55;margin:0 auto 28px}
+.serif{font-family:var(--serif);font-style:italic;font-weight:400}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;font-family:var(--sans);font-weight:400;font-size:.68rem;letter-spacing:.32em;text-transform:uppercase;text-decoration:none;color:var(--gold);border:1px solid var(--gold);padding:14px 22px 14px calc(22px + .32em);background:transparent;cursor:pointer;transition:background .3s,color .3s;white-space:nowrap}
+.btn:hover{background:var(--gold);color:var(--black)}
+.btn.solid{background:var(--gold);color:var(--black)}
+
+/* HERO */
+.hero{position:relative;height:min(100svh,900px);min-height:560px;overflow:hidden;background:var(--black)}
+.hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 18%}
+@keyframes drift{from{transform:scale(1.08)}to{transform:scale(1)}}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(11,11,12,.6) 0%,rgba(11,11,12,0) 22%,rgba(11,11,12,0) 48%,rgba(11,11,12,.85) 80%,var(--black) 100%)}
+.hero-top{position:absolute;z-index:2;top:22px;left:0;right:0;text-align:center;color:var(--gold)}
+.hero-names{position:absolute;z-index:2;left:var(--gl);right:var(--gr);bottom:46px;text-align:center}
+h1{margin:0;font-weight:200;text-transform:uppercase;font-size:clamp(2.4rem,11.5vw,5.6rem);letter-spacing:.3em;padding-left:.3em;line-height:1.08;color:var(--gold)}
+h1 .and{display:block;font-family:var(--serif);font-style:italic;font-weight:400;text-transform:none;letter-spacing:0;padding:0;font-size:.62em;line-height:1.1;color:var(--orange)}
+.hero-sub{margin-top:18px}
+.scroll-cue{width:1px;height:38px;margin:22px auto 0;background:linear-gradient(var(--gold),transparent);opacity:.7}
+
+/* FAMILIES */
+.families p{margin:0 auto;max-width:28em;font-family:var(--serif);font-size:clamp(1.3rem,5vw,1.7rem);line-height:1.45;color:#efe5cc;text-wrap:balance}
+.families p em{font-style:italic;color:var(--gold)}
+.families .lead{font-family:var(--sans);font-style:normal}
+
+/* COUNTDOWN */
+.count{border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.digits{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin-top:30px}
+.digit{border-left:1px solid var(--line)}
+.digit:first-child{border-left:0}
+.digit b{display:block;font-weight:200;font-size:clamp(2.6rem,12vw,5rem);line-height:1;font-variant-numeric:tabular-nums lining-nums;color:var(--white)}
+.digit span{display:block;margin-top:10px;font-size:.6rem;letter-spacing:.36em;text-transform:uppercase;color:var(--muted);padding-left:.36em}
+.count-note{margin-top:26px;font-size:1.1rem}
+
+/* EVENTS */
+.event .date{font-weight:200;font-size:clamp(3.4rem,16vw,6.4rem);line-height:1;letter-spacing:.12em;padding-left:.12em;color:var(--white);margin:18px 0 6px}
+.event .date i{font-style:normal;color:var(--gold);font-size:.5em;vertical-align:middle;margin:0 .25em}
+.event h2{margin:0;font-weight:300;font-size:.95rem;letter-spacing:.42em;padding-left:.42em;text-transform:uppercase;color:var(--gold)}
+.event .time{margin-top:18px;font-size:1.25rem;letter-spacing:.24em;font-weight:300;color:var(--white)}
+.event .time small{display:block;font-size:.6rem;letter-spacing:.4em;color:var(--muted);margin-top:4px}
+.event .place{margin:16px auto 0;max-width:22em;font-family:var(--serif);font-style:italic;font-size:1.3rem;line-height:1.4;color:#efe5cc}
+.event .btns{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin-top:28px}
+.recep{margin:34px auto 0;padding-top:28px;border-top:1px solid var(--line);max-width:26em}
+.recep .serif{font-size:1.35rem;color:#efe5cc;display:block;margin:10px 0 18px}
+.bleed{position:relative;height:min(78svh,640px);overflow:hidden}
+.bleed img{width:100%;height:100%;object-fit:cover;object-position:50% 25%;display:block}
+.bleed::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,var(--black),rgba(11,11,12,0) 18%,rgba(11,11,12,0) 82%,var(--black))}
+@media (min-width:900px){.bleed{height:640px}.bleed img{object-position:50% 30%}}
+
+/* COLOURS */
+.swatches{display:flex;justify-content:center;flex-wrap:wrap;gap:18px 8px;margin-top:30px}
+.sw{display:grid;justify-items:center;gap:10px;width:60px;font-size:.54rem;letter-spacing:.14em;text-transform:uppercase;color:var(--gold-dim);line-height:1.5}
+.sw i{width:40px;height:40px;border-radius:50%;box-shadow:0 0 0 1px var(--line),0 0 0 5px var(--black),0 0 0 6px var(--line)}
+
+/* GALLERY */
+.gal{padding-block:88px 70px}
+.strip{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding:36px var(--gr) 10px var(--gl);scrollbar-width:none}
+.strip::-webkit-scrollbar{display:none}
+.strip button{flex:0 0 auto;width:min(78vw,420px);aspect-ratio:4/5;padding:0;border:0;overflow:hidden;cursor:zoom-in;scroll-snap-align:center;background:var(--black-2)}
+.strip img{width:100%;height:100%;object-fit:cover;object-position:50% 20%;display:block;transition:transform .8s cubic-bezier(.2,.7,.2,1)}
+.strip button:hover img{transform:scale(1.04)}
+.gal-foot{display:flex;justify-content:space-between;align-items:center;max-width:1100px;margin:16px auto 0;padding-left:var(--gl);padding-right:var(--gr)}
+.gal-foot .k{padding-left:0}
+.arrows{display:flex;gap:10px}
+.arrows button{width:44px;height:44px;border:1px solid var(--line);background:transparent;color:var(--gold);cursor:pointer;display:flex;align-items:center;justify-content:center}
+.arrows svg{width:16px;height:16px}
+
+/* TOAST */
+.toast{position:relative;overflow:hidden}
+.toast img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 30%;opacity:.28;filter:grayscale(.6)}
+.toast::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,var(--black),rgba(11,11,12,.3) 30%,rgba(11,11,12,.3) 70%,var(--black))}
+.toast .wrap{position:relative;z-index:1;padding-block:120px}
+.toast blockquote{margin:22px auto 0;max-width:13em;font-family:var(--serif);font-style:italic;font-size:clamp(2.1rem,9vw,3.8rem);line-height:1.12;color:var(--white);text-wrap:balance}
+
+/* RSVP */
+.rsvp h2{margin:18px 0 8px;font-weight:200;font-size:clamp(2.6rem,12vw,4.4rem);letter-spacing:.3em;padding-left:.3em;color:var(--white)}
+.rsvp .intro{margin:0 auto;max-width:26em;color:var(--gold-dim)}
+form{margin:40px auto 0;max-width:460px;display:grid;gap:26px;text-align:left}
+.field{display:grid;gap:8px}
+.field label,.legend{font-size:.6rem;letter-spacing:.36em;text-transform:uppercase;color:var(--muted)}
+input[type=text],select{font:inherit;font-size:1.05rem;color:var(--white);background:transparent;border:0;border-bottom:1px solid var(--line);border-radius:0;padding:10px 0;width:100%;-webkit-appearance:none;appearance:none}
+select{background-image:linear-gradient(45deg,transparent 50%,var(--gold) 50%),linear-gradient(135deg,var(--gold) 50%,transparent 50%);background-position:calc(100% - 10px) 55%,calc(100% - 5px) 55%;background-size:5px 5px;background-repeat:no-repeat}
+select option{background:var(--black);color:var(--white)}
+input[type=text]:focus,select:focus{outline:none;border-bottom-color:var(--gold)}
+input::placeholder{color:#55524c}
+.seg{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.opt{position:relative;display:flex;align-items:center;justify-content:center;text-align:center;min-height:52px;padding:10px;border:1px solid var(--line);cursor:pointer;font-size:.66rem;letter-spacing:.24em;text-transform:uppercase;color:var(--gold-dim);line-height:1.5;transition:border-color .2s,color .2s}
+.opt input{position:absolute;opacity:0;width:1px;height:1px}
+.opt:has(input:checked){border-color:var(--gold);color:var(--black);background:var(--gold)}
+.opt:has(input:focus-visible){outline:1.5px solid var(--orange);outline-offset:3px}
+.chks{display:grid;gap:22px}
+.evs{display:grid;gap:10px}
+.evs .opt{justify-content:flex-start;text-align:left;padding:12px 16px}
+.send{width:100%;padding-block:18px}
+.send[aria-disabled="true"]{opacity:.35;pointer-events:none}
+.hint{font-size:.85rem;color:var(--muted);text-align:center}
+.phone{margin-top:56px;padding-top:40px;border-top:1px solid var(--line)}
+.phone .num{display:block;margin:14px 0 16px;font-weight:200;font-size:1.9rem;letter-spacing:.2em;color:var(--white)}
+.copy{font:400 .62rem/1 var(--sans);letter-spacing:.3em;text-transform:uppercase;padding:10px 14px 10px calc(14px + .3em);border:1px solid var(--line);background:transparent;color:var(--gold);cursor:pointer}
+footer{padding-block:70px 80px;text-align:center;border-top:1px solid var(--line)}
+footer .serif{display:block;font-size:clamp(1.8rem,7vw,2.6rem);color:var(--gold);margin-bottom:14px}
+
+/* LIGHTBOX */
+.lb{position:fixed;inset:0;z-index:50;background:rgba(6,6,7,.97);display:flex;align-items:center;justify-content:center;
+  padding:calc(env(safe-area-inset-top,0px) + 56px) max(16px,env(safe-area-inset-right,0px)) calc(env(safe-area-inset-bottom,0px) + 40px) max(16px,env(safe-area-inset-left,0px))}
+.lb img{max-height:100%;max-width:100%;touch-action:pan-y;user-select:none;-webkit-user-drag:none}
+.lb .nav{position:absolute;top:50%;transform:translateY(-50%);width:46px;height:46px;border:1px solid var(--line);background:rgba(11,11,12,.6);color:var(--gold);cursor:pointer;display:flex;align-items:center;justify-content:center}
+.lb .nav svg{width:18px;height:18px}
+.lb .prev{left:max(10px,env(safe-area-inset-left,0px))}
+.lb .next{right:max(10px,env(safe-area-inset-right,0px))}
+.lb .count{position:absolute;bottom:calc(env(safe-area-inset-bottom,0px) + 14px);left:0;right:0;text-align:center;color:var(--gold-dim);font:300 .7rem/1 var(--sans);letter-spacing:.4em}
+.lb .x{position:absolute;top:calc(env(safe-area-inset-top,0px) + 12px);right:max(14px,env(safe-area-inset-right,0px));font:200 2rem/1 var(--sans);background:none;border:0;color:var(--gold);cursor:pointer;padding:4px 10px}
+@media (prefers-reduced-motion:reduce){.hero img{animation:none}.strip img,.btn{transition:none}}
+/* ---- premium layer ---- */
+body::after{content:"";position:fixed;inset:0;z-index:40;pointer-events:none;opacity:.035;mix-blend-mode:overlay;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+h1{font-size:clamp(2.3rem,11vw,5.6rem)}
+h1 .word{display:block;white-space:nowrap}
+h1 .ch{display:inline-block}
+h1 .and{font-size:.58em;margin:.12em 0 .06em}
+.serif,.families p,.event .place,.toast blockquote,.recep .serif,footer .serif{font-family:var(--serif);font-style:italic;font-weight:400;letter-spacing:-.005em}
+.families p{font-size:clamp(1.2rem,4.6vw,1.55rem);line-height:1.5}
+.event .place{font-size:1.15rem;line-height:1.5}
+.toast blockquote{font-size:clamp(1.9rem,8.4vw,3.6rem);line-height:1.15}
+.count-note{font-size:1rem}
+.prog{position:relative;flex:1;max-width:200px;height:1px;background:var(--line);margin-right:20px}
+.prog i{position:absolute;left:0;top:-.5px;height:2px;width:10%;background:var(--gold);transition:width .2s}
+.gal-foot{gap:12px}
+.curtain{position:fixed;inset:0;z-index:100;background:var(--black);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;pointer-events:none;
+  animation:introOut 1s cubic-bezier(.7,0,.2,1) 2.3s forwards}
+.mono{display:flex;align-items:baseline;gap:.35em;font-weight:200;font-size:clamp(2.4rem,10vw,3.6rem);letter-spacing:.3em;color:var(--gold)}
+.mono span{animation:monoIn 1.2s cubic-bezier(.2,.7,.2,1) .2s both}
+.mono span:last-child{animation-delay:.45s}
+.mono i{font-family:var(--serif);font-style:italic;letter-spacing:0;color:var(--orange);font-size:.8em;animation:fadeIn 1s ease .8s both}
+.intro-line{width:120px;height:1px;background:var(--gold);transform-origin:center;animation:lineDraw 1.2s cubic-bezier(.7,0,.2,1) .9s both}
+.intro-date{font-size:.6rem;letter-spacing:.5em;color:var(--gold-dim);padding-left:.5em;animation:fadeIn 1s ease 1.2s both}
+@keyframes introOut{to{opacity:0;visibility:hidden;transform:translateY(-3%)}}
+@keyframes monoIn{from{opacity:0;letter-spacing:.8em;filter:blur(6px)}}
+@keyframes fadeIn{from{opacity:0}}
+@keyframes lineDraw{from{transform:scaleX(0)}}
+.hero img{animation:heroIn 3.2s cubic-bezier(.2,.7,.2,1) 2.2s backwards}
+@keyframes heroIn{from{transform:scale(1.16);filter:brightness(.35) blur(4px)}to{transform:scale(1);filter:none}}
+h1 .ch{animation:chRise 1.1s cubic-bezier(.2,.8,.2,1) backwards;animation-delay:calc(2.7s + var(--i) * 55ms)}
+h1 .and{animation:fadeIn 1.2s ease 3.2s both}
+@keyframes chRise{from{opacity:0;transform:translateY(.45em);filter:blur(6px)}}
+.h-in{animation:fadeUp 1.2s cubic-bezier(.2,.7,.2,1) both;animation-delay:calc(3.1s + var(--d,0s))}
+@keyframes fadeUp{from{opacity:0;transform:translateY(14px)}}
+.fab{border:0;cursor:pointer;font-family:var(--sans);font-weight:400;text-transform:uppercase;position:fixed;z-index:45;right:max(16px,env(safe-area-inset-right,0px));bottom:calc(env(safe-area-inset-bottom,0px) + 16px);
+  font-size:.64rem;letter-spacing:.34em;padding:13px 18px 13px calc(18px + .34em);text-decoration:none;color:var(--black);background:var(--gold);
+  box-shadow:0 10px 30px rgba(0,0,0,.5);opacity:0;transform:translateY(16px);pointer-events:none;transition:opacity .5s,transform .5s}
+.fab.on{opacity:1;transform:none;pointer-events:auto}
+@media (prefers-reduced-motion:no-preference){
+  @supports (animation-timeline:view()){
+    [data-rv]{animation:rv linear both;animation-timeline:view();animation-range:entry 5% cover 28%}
+    @keyframes rv{from{opacity:0;transform:translateY(36px)}}
+    .bleed img{height:116%;margin-top:-8%;animation:par linear both;animation-timeline:view();animation-range:cover}
+    @keyframes par{from{transform:translateY(-7%)}to{transform:translateY(7%)}}
+    .toast img{animation:par linear both;animation-timeline:view();animation-range:cover;height:116%;top:-8%}
+    .strip button{animation:card linear both;animation-timeline:view(inline);animation-range:entry 0% cover 40%}
+    @keyframes card{from{opacity:.35;transform:scale(.92)}}
+  }
+}
+@media (prefers-reduced-motion:reduce){
+  .curtain{display:none}
+  .hero img,h1 .ch,h1 .and,.h-in{animation:none}
+  .fab{transition:none}
+}
+/* ---- richness layer ---- */
+.orn{display:flex;justify-content:center;margin:0 auto 22px}
+.orn svg{width:min(240px,70vw);height:24px;overflow:visible}
+.wrap>.orn,.families .orn{margin-bottom:0}
+.count .orn,.toast .orn,.rsvp .orn{margin-bottom:26px}
+footer .orn{margin:18px auto 22px}
+
+h1 .word{background:linear-gradient(100deg,#b8904a 0%,#e9d7ad 30%,#fff6dc 45%,#e9d7ad 60%,#b8904a 100%);background-size:250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;animation:shimmer 7s ease-in-out 4.2s infinite}
+@keyframes shimmer{0%,100%{background-position:100% 0}50%{background-position:0 0}}
+
+.dust{position:absolute;inset:0;width:100%;height:100%;z-index:1;pointer-events:none}
+.hero-names,.hero-top{z-index:3}
+.hero-frame{position:absolute;z-index:2;inset:max(14px,env(safe-area-inset-top,0px)) max(14px,env(safe-area-inset-right,0px)) 14px max(14px,env(safe-area-inset-left,0px));border:1px solid rgba(233,215,173,.32);pointer-events:none}
+.hero-frame i{position:absolute;width:9px;height:9px;background:var(--gold);transform:rotate(45deg)}
+.hero-frame i:nth-child(1){top:-5px;left:-5px}.hero-frame i:nth-child(2){top:-5px;right:-5px}
+.hero-frame i:nth-child(3){bottom:-5px;left:-5px}.hero-frame i:nth-child(4){bottom:-5px;right:-5px}
+.hero-top{top:34px}
+
+.arch{position:relative;max-width:520px;margin:0 auto;padding:64px 22px 54px;border:1px solid var(--line);border-radius:999px 999px 6px 6px}
+.arch::before{content:"";position:absolute;inset:8px;border:1px solid rgba(233,215,173,.14);border-radius:999px 999px 2px 2px;pointer-events:none}
+.crest{display:flex;justify-content:center;align-items:baseline;gap:.25em;font-weight:200;font-size:clamp(2.6rem,12vw,3.8rem);letter-spacing:.18em;padding-left:.18em;margin-bottom:18px;
+  background:linear-gradient(100deg,#b8904a,#f3e2b3 50%,#b8904a);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent}
+.crest i{font-family:var(--serif);font-style:italic;letter-spacing:0;font-size:.8em;-webkit-text-fill-color:var(--orange);color:var(--orange)}
+.crest.small{font-size:1.9rem;margin-bottom:6px}
+
+.couple .pair{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:34px;align-items:start}
+.couple figure{margin:0;min-width:0}
+.couple figure:nth-child(2){margin-top:70px}
+.archimg{position:relative;aspect-ratio:3/4.4;border-radius:999px 999px 4px 4px;overflow:hidden;outline:1px solid var(--line);outline-offset:6px}
+.archimg img{width:100%;height:100%;object-fit:cover;object-position:50% 18%;display:block}
+.couple figcaption{display:grid;gap:8px;margin-top:22px}
+.couple figcaption .k{padding-left:.48em}
+.couple figcaption .serif{font-size:1.05rem;line-height:1.3;color:#efe5cc}
+.heart-orn{font-family:var(--serif);font-style:italic;font-size:4.5rem;line-height:1;color:var(--orange);opacity:.9;margin-top:-10px}
+@media (min-width:700px){.couple .pair{gap:40px}.couple figcaption .serif{font-size:1.3rem}}
+
+.framed{position:relative;padding:58px 18px 54px;border:1px solid var(--line)}
+.framed::before{content:"";position:absolute;inset:7px;border:1px solid rgba(233,215,173,.12);pointer-events:none}
+.framed::after,.framed .cn{content:"";position:absolute;width:30px;height:30px;pointer-events:none}
+.framed::after{top:-1px;left:-1px;border-top:2px solid var(--gold);border-left:2px solid var(--gold)}
+.framed .cn{bottom:-1px;right:-1px;border-bottom:2px solid var(--gold);border-right:2px solid var(--gold)}
+.event.sec{padding-block:60px}
+
+.dress{margin:8px 0 0;font-size:1.2rem;color:#efe5cc}
+.swatches{gap:12px 10px;margin-top:30px}
+.sw{width:56px}
+.sw i{width:52px;height:104px;border-radius:999px 999px 4px 4px;box-shadow:0 0 0 1px var(--line),0 0 0 4px var(--black),0 0 0 5px var(--line)}
+@media (prefers-reduced-motion:reduce){h1 .word{animation:none}}
+</style>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<linearGradient id="gg" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="240" y2="0"><stop offset="0" stop-color="#b8904a"/><stop offset=".5" stop-color="#f3e2b3"/><stop offset="1" stop-color="#b8904a"/></linearGradient>
+<symbol id="orn" viewBox="0 0 240 24"><g fill="none" stroke="url(#gg)" stroke-width="1"><path d="M0 12H92M148 12H240"/><path d="M92 12c6 0 10-6 16-6M148 12c-6 0-10-6-16-6M92 12c6 0 10 6 16 6M148 12c-6 0-10 6-16 6"/><path d="M120 2l10 10-10 10-10-10z"/></g><path d="M120 7l5 5-5 5-5-5z" fill="#d4561c"/><circle cx="100" cy="12" r="1.6" fill="#e9d7ad"/><circle cx="140" cy="12" r="1.6" fill="#e9d7ad"/></symbol>
+</defs></svg>
+<div class="curtain" aria-hidden="true"><div class="mono"><span>AJ</span><i>&amp;</i><span>IN</span></div><div class="intro-line"></div><div class="intro-date">XVII · XIX · XII · MMXXVI</div></div>
+<button type="button" class="fab" id="fab">RSVP</button>
+<header class="hero">
+  <img src="img/p-hands.jpg" alt="Grace and Innocent holding hands in black traditional attire">
+  <canvas class="dust" id="dust" aria-hidden="true"></canvas>
+  <div class="hero-frame h-in" style="--d:.2s" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+  <div class="hero-top k h-in" style="--d:.3s">AJ · weds · IN</div>
+  <div class="hero-names">
+    <div class="k h-in" style="margin-bottom:18px;--d:0s">The wedding of</div>
+    <h1 aria-label="Grace and Innocent"><span class="word" aria-hidden="true"><span class="ch" style="--i:0">G</span><span class="ch" style="--i:1">r</span><span class="ch" style="--i:2">a</span><span class="ch" style="--i:3">c</span><span class="ch" style="--i:4">e</span></span><span class="and" aria-hidden="true">and</span><span class="word" aria-hidden="true"><span class="ch" style="--i:5">I</span><span class="ch" style="--i:6">n</span><span class="ch" style="--i:7">n</span><span class="ch" style="--i:8">o</span><span class="ch" style="--i:9">c</span><span class="ch" style="--i:10">e</span><span class="ch" style="--i:11">n</span><span class="ch" style="--i:12">t</span></span></h1>
+    <div class="k hero-sub h-in" style="--d:.5s">17 &amp; 19 December 2026 · Otukpo</div>
+    <div class="scroll-cue h-in" style="--d:.8s" aria-hidden="true"></div>
+  </div>
+</header>
+
+<section class="families sec" aria-label="The families">
+  <div class="wrap">
+   <div class="arch" data-rv>
+    <div class="crest"><span>AJ</span><i>&amp;</i><span>IN</span></div>
+    <div class="orn" aria-hidden="true"><svg viewBox="0 0 240 24"><use href="#orn"/></svg></div>
+    <div class="k" style="margin:22px 0 22px">With joy</div>
+    <p data-rv>The families of <em>Late Mr. Ayuba Modu and Mrs. Judith Ayuba</em> and <em>W.O. &amp; Mrs. Godwin Joseph Ogbe (Rtd.)</em> cordially invite you to the solemnization of Holy Matrimony of their children</p>
+    <p data-rv style="margin-top:26px;color:var(--gold)"><em>Grace Ajuma Ayuba</em> &amp; <em>Innocent Owoichoechi Godwin</em></p>
+    <div class="k" style="margin-top:30px">Otukpo · Benue State</div>
+   </div>
+  </div>
+</section>
+
+<section class="couple sec" aria-label="The bride and groom">
+  <div class="wrap">
+    <div class="k">The bride &amp; the groom</div>
+    <div class="pair">
+      <figure data-rv><div class="archimg"><img loading="lazy" src="img/p-grace.jpg" alt="Grace in a black lace gown and gele"></div><figcaption><span class="k">The bride</span><span class="serif">Grace Ajuma Ayuba</span></figcaption></figure>
+      <figure data-rv><div class="archimg"><img loading="lazy" src="img/p-innocent.jpg" alt="Innocent in black traditional attire"></div><figcaption><span class="k">The groom</span><span class="serif">Innocent Owoichoechi Godwin</span></figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section class="count sec" aria-label="Countdown">
+  <div class="wrap">
+    <div class="orn" aria-hidden="true"><svg viewBox="0 0 240 24"><use href="#orn"/></svg></div>
+    <div class="k" id="countTitle">Counting down to the traditional wedding</div>
+    <div data-rv class="digits" role="timer" id="countdown">
+      <div class="digit"><b id="cd-d">--</b><span>Days</span></div>
+      <div class="digit"><b id="cd-h">--</b><span>Hours</span></div>
+      <div class="digit"><b id="cd-m">--</b><span>Mins</span></div>
+      <div class="digit"><b id="cd-s">--</b><span>Secs</span></div>
+    </div>
+    <div data-rv class="count-note serif" id="countLabel">Thursday 17 December 2026, 10:00 AM (Nigeria time)</div>
+  </div>
+</section>
+
+<section class="event sec" aria-label="Traditional wedding">
+  <div class="wrap"><div class="framed" data-rv><span class="cn" aria-hidden="true"></span>
+    <div class="k">Thursday</div>
+    <div data-rv class="date">17<i>·</i>XII</div>
+    <h2 data-rv>Traditional Wedding</h2>
+    <div data-rv class="time">10:00 AM<small>Prompt</small></div>
+    <div data-rv class="place">Late Mr. Ayuba Modu's compound, Ondo-Ugboju, Otukpo LGA, Benue State</div>
+  </div></div>
+</section>
+
+<div class="bleed"><img loading="lazy" src="img/p-brown.jpg" alt="The couple in coffee brown traditional outfits"></div>
+
+<section class="event sec" aria-label="Church wedding">
+  <div class="wrap"><div class="framed" data-rv><span class="cn" aria-hidden="true"></span>
+    <div class="k">Saturday</div>
+    <div data-rv class="date">19<i>·</i>XII</div>
+    <h2 data-rv>Church Wedding</h2>
+    <div data-rv class="time">8:00 AM</div>
+    <div data-rv class="place">St. Francis Cathedral, Otukpo, Benue State</div>
+    <div data-rv class="btns"><a class="btn" href="https://www.google.com/maps/search/?api=1&amp;query=St.+Francis+Cathedral+Otukpo+Benue+State" target="_blank" rel="noopener">Open in Google Maps</a></div>
+    <div data-rv class="recep">
+      <div class="k">Reception</div>
+      <span class="serif">follows immediately at Barpec Hotel, Otukpo</span>
+      <a class="btn" href="https://www.google.com/maps/search/?api=1&amp;query=Barpec+Hotel+Otukpo" target="_blank" rel="noopener">Reception on the map</a>
+    </div>
+  </div></div>
+</section>
+
+<section class="sec" aria-label="Wedding colours" style="padding-top:20px">
+  <div class="wrap">
+    <div class="orn" aria-hidden="true"><svg viewBox="0 0 240 24"><use href="#orn"/></svg></div>
+    <div class="k">Wedding colours</div>
+    <p class="dress serif">Kindly dress in our colours</p>
+    <div data-rv class="swatches">
+      <div class="sw"><i style="background:#ffffff"></i>White</div>
+      <div class="sw"><i style="background:#4a2512"></i>Coffee brown</div>
+      <div class="sw"><i style="background:#13265a"></i>Midnight blue</div>
+      <div class="sw"><i style="background:#d4561c"></i>Burnt orange</div>
+      <div class="sw"><i style="background:linear-gradient(135deg,#f0d793,#c69a45)"></i>Champagne gold</div>
+    </div>
+  </div>
+</section>
+
+<section class="gal" aria-label="Photos" style="border-top:1px solid var(--line)">
+  <div class="wrap"><div class="k">The two of them</div></div>
+  <div class="strip" id="gallery">
+    <button type="button" data-src="img/hero.jpg"><img src="img/hero.jpg" alt="Grace and Innocent in black traditional attire"></button>
+    <button type="button" data-src="img/p-print.jpg"><img src="img/p-print.jpg" alt="The couple smiling in matching print shirts"></button>
+    <button type="button" data-src="img/p-lace.jpg"><img loading="lazy" src="img/p-lace.jpg" alt="Grace seated in bronze lace with Innocent behind her"></button>
+    <button type="button" data-src="img/p-suit.jpg"><img loading="lazy" src="img/p-suit.jpg" alt="Innocent in a suit and Grace in a black gown"></button>
+    <button type="button" data-src="img/p-grace.jpg"><img loading="lazy" src="img/p-grace.jpg" alt="Grace in a black lace gown and gele"></button>
+    <button type="button" data-src="img/p-innocent.jpg"><img loading="lazy" src="img/p-innocent.jpg" alt="Innocent in black traditional attire"></button>
+    <button type="button" data-src="img/p-ankara.jpg"><img loading="lazy" src="img/p-ankara.jpg" alt="The couple in green Ankara"></button>
+    <button type="button" data-src="img/p-brown.jpg"><img loading="lazy" src="img/p-brown.jpg" alt="The couple in coffee brown traditional outfits"></button>
+    <button type="button" data-src="img/p-seated.jpg"><img loading="lazy" src="img/p-seated.jpg" alt="The couple posing together in black"></button>
+    <button type="button" data-src="img/p-hands.jpg"><img loading="lazy" src="img/p-hands.jpg" alt="The couple holding hands in black traditional attire"></button>
+  </div>
+  <div class="gal-foot">
+    <div class="prog" aria-hidden="true"><i id="progBar"></i></div>
+    <div class="arrows">
+      <button type="button" id="stripPrev" aria-label="Scroll photos back"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M15 5l-7 7 7 7"/></svg></button>
+      <button type="button" id="stripNext" aria-label="Scroll photos forward"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M9 5l7 7-7 7"/></svg></button>
+    </div>
+  </div>
+</section>
+
+<section class="toast" aria-label="Toast">
+  <img loading="lazy" src="img/p-print.jpg" alt="">
+  <div class="wrap">
+    <div class="orn" aria-hidden="true"><svg viewBox="0 0 240 24"><use href="#orn"/></svg></div>
+    <div class="k">The toast</div>
+    <blockquote data-rv>“I have found the one whom my soul loves”</blockquote>
+    <div class="k" style="margin-top:24px">Songs of Solomon 3:4</div>
+  </div>
+</section>
+
+<section class="rsvp sec" aria-label="RSVP" id="rsvpSection">
+  <div class="wrap">
+    <div class="orn" aria-hidden="true"><svg viewBox="0 0 240 24"><use href="#orn"/></svg></div>
+    <div class="k">Kindly respond</div>
+    <h2>RSVP</h2>
+    <p class="intro">Fill in your details below. Your reply opens in WhatsApp, ready to send.</p>
+    <form data-rv id="rsvpForm" novalidate>
+      <div class="field"><label for="r-name">Your name</label><input type="text" id="r-name" autocomplete="name" placeholder="e.g. Mrs. Ada Okoh"></div>
+      <div class="seg">
+        <label class="opt"><input type="radio" name="r-attend" id="r-yes" value="yes" checked>Joyfully attending</label>
+        <label class="opt"><input type="radio" name="r-attend" id="r-no" value="no">Sadly can't make it</label>
+      </div>
+      <div id="attendingBits" class="chks">
+        <div class="field"><label for="r-guests">Number of guests, including you</label>
+          <select id="r-guests"><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option></select></div>
+        <div class="field">
+          <div class="legend">I'll be at</div>
+          <div class="evs">
+            <label class="opt"><input type="checkbox" id="r-trad" checked>Traditional · Thu 17 Dec</label>
+            <label class="opt"><input type="checkbox" id="r-church" checked>Church &amp; reception · Sat 19 Dec</label>
+          </div>
+        </div>
+      </div>
+      <a class="btn solid send" id="sendBtn" href="https://wa.me/2348165560574" target="_blank" rel="noopener" aria-disabled="true">Send RSVP on WhatsApp</a>
+      <div class="hint" id="hint">Enter your name first.</div>
+    </form>
+    <div data-rv class="phone">
+      <div class="k">Or call or text</div>
+      <span class="num" id="phoneNum">0816 556 0574</span>
+      <button class="copy" type="button" id="copyBtn">Copy number</button>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap"><div class="crest small" aria-hidden="true"><span>AJ</span><i>&amp;</i><span>IN</span></div><div class="orn" aria-hidden="true"><svg viewBox="0 0 240 24"><use href="#orn"/></svg></div><span data-rv class="serif">We can't wait to celebrate with you</span><span class="k">AJ · weds · IN · MMXXVI</span></div>
+</footer>
+
+<div class="lb" id="lb" hidden role="dialog" aria-label="Photo viewer"><button type="button" class="x" id="lbClose" aria-label="Close photo">×</button><button type="button" class="nav prev" id="lbPrev" aria-label="Previous photo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M15 5l-7 7 7 7"/></svg></button><img id="lbImg" alt=""><button type="button" class="nav next" id="lbNext" aria-label="Next photo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M9 5l7 7-7 7"/></svg></button><div class="count" id="lbCount"></div></div>
+
+<script>
+(function(){
+  // Always open at the top: clear any leftover #hash and stop the browser restoring an old scroll position.
+  try{if("scrollRestoration" in history)history.scrollRestoration="manual"}catch(e){}
+  try{if(location.hash)history.replaceState(null,"",location.pathname+location.search)}catch(e){}
+  function toTop(){window.scrollTo(0,0)}
+  toTop();window.addEventListener("load",function(){toTop();setTimeout(toTop,60)});
+  window.addEventListener("pageshow",function(e){if(e.persisted)toTop()});
+
+  var events=[
+    {t:Date.parse("2026-12-17T10:00:00+01:00"),title:"Counting down to the traditional wedding",label:"Thursday 17 December 2026, 10:00 AM (Nigeria time)"},
+    {t:Date.parse("2026-12-19T08:00:00+01:00"),title:"Counting down to the church wedding",label:"Saturday 19 December 2026, 8:00 AM (Nigeria time)"}
+  ];
+  var $=function(id){return document.getElementById(id)};
+  function pad(n){return String(n).padStart(2,"0")}
+  function tick(){
+    var now=Date.now(),ev=null;
+    for(var i=0;i<events.length;i++){if(events[i].t>now){ev=events[i];break}}
+    if(!ev){$("countTitle").textContent="Grace and Innocent are married";$("countdown").hidden=true;$("countLabel").textContent="Thank you for celebrating with us.";return}
+    var s=Math.floor((ev.t-now)/1000);
+    $("cd-d").textContent=Math.floor(s/86400);$("cd-h").textContent=pad(Math.floor(s%86400/3600));
+    $("cd-m").textContent=pad(Math.floor(s%3600/60));$("cd-s").textContent=pad(s%60);
+    $("countTitle").textContent=ev.title;$("countLabel").textContent=ev.label;
+  }
+  tick();setInterval(tick,1000);
+
+  var strip=$("gallery");
+  function stripBy(d){var w=strip.querySelector("button").getBoundingClientRect().width+14;strip.scrollBy({left:d*w,behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"})}
+  $("stripPrev").addEventListener("click",function(){stripBy(-1)});
+  $("stripNext").addEventListener("click",function(){stripBy(1)});
+
+  var fab=$("fab"),heroEl=document.querySelector(".hero"),rs=$("rsvpSection");
+  function fabState(){var y=window.scrollY,h=heroEl.offsetHeight,r=rs.getBoundingClientRect();fab.classList.toggle("on",y>h*0.7&&r.top>window.innerHeight*0.6)}
+  window.addEventListener("scroll",fabState,{passive:true});fabState();
+  fab.addEventListener("click",function(e){e.preventDefault();rs.scrollIntoView({behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"})});
+  var bar=$("progBar");
+  function prog(){var m=strip.scrollWidth-strip.clientWidth;var f=m>0?strip.scrollLeft/m:1;bar.style.width=(10+f*90)+"%"}
+  strip.addEventListener("scroll",prog,{passive:true});prog();
+  (function(){
+    var c=$("dust");if(!c||!c.getContext)return;
+    var ctx=c.getContext("2d"),dpr=Math.min(window.devicePixelRatio||1,2),W=0,H=0,parts=[],run=true,raf=0;
+    var still=matchMedia("(prefers-reduced-motion: reduce)").matches;
+    function size(){W=c.clientWidth;H=c.clientHeight;c.width=W*dpr;c.height=H*dpr;ctx.setTransform(dpr,0,0,dpr,0,0)}
+    function mk(init){return{x:Math.random()*W,y:init?Math.random()*H:H+10,r:.6+Math.random()*1.8,v:.15+Math.random()*.45,d:(Math.random()-.5)*.25,t:Math.random()*6.28,s:.01+Math.random()*.03}}
+    function draw(){ctx.clearRect(0,0,W,H);for(var i=0;i<parts.length;i++){var p=parts[i];
+      if(!still){p.y-=p.v;p.x+=p.d+Math.sin(p.t)*.15;p.t+=p.s;if(p.y<-10)parts[i]=mk(false)}
+      var a=.25+.55*(.5+.5*Math.sin(p.t*2));var g=ctx.createRadialGradient(p.x,p.y,0,p.x,p.y,p.r*4);
+      g.addColorStop(0,"rgba(255,236,190,"+a+")");g.addColorStop(1,"rgba(233,215,173,0)");ctx.fillStyle=g;ctx.beginPath();ctx.arc(p.x,p.y,p.r*4,0,6.283);ctx.fill()}
+      if(run&&!still)raf=requestAnimationFrame(draw)}
+    size();var n=W<500?34:60;for(var i=0;i<n;i++)parts.push(mk(true));draw();
+    window.addEventListener("resize",function(){size();draw()});
+    if("IntersectionObserver" in window){new IntersectionObserver(function(es){var v=es[0].isIntersecting;if(v&&!run){run=true;draw()}else if(!v){run=false;cancelAnimationFrame(raf)}}).observe(c)}
+  })();
+  var lb=$("lb"),lbImg=$("lbImg"),items=[].slice.call(strip.querySelectorAll("button")),cur=0,opener=null;
+  function show(i){cur=(i+items.length)%items.length;var b=items[cur];lbImg.src=b.dataset.src;lbImg.alt=b.querySelector("img").alt;$("lbCount").textContent=(cur+1)+" / "+items.length;
+    var n=items[(cur+1)%items.length];var pre=new Image();pre.src=n.dataset.src}
+  strip.addEventListener("click",function(e){var b=e.target.closest("button");if(!b)return;opener=b;show(items.indexOf(b));lb.hidden=false;$("lbNext").focus()});
+  function closeLb(){lb.hidden=true;lbImg.removeAttribute("src");if(opener)opener.focus()}
+  $("lbClose").addEventListener("click",closeLb);
+  $("lbPrev").addEventListener("click",function(){show(cur-1)});
+  $("lbNext").addEventListener("click",function(){show(cur+1)});
+  lb.addEventListener("click",function(e){if(e.target===lb)closeLb()});
+  document.addEventListener("keydown",function(e){if(lb.hidden)return;if(e.key==="Escape")closeLb();else if(e.key==="ArrowRight")show(cur+1);else if(e.key==="ArrowLeft")show(cur-1)});
+  var sx=null,sy=0;
+  lb.addEventListener("touchstart",function(e){if(e.touches.length!==1)return;sx=e.touches[0].clientX;sy=e.touches[0].clientY},{passive:true});
+  lb.addEventListener("touchend",function(e){if(sx===null)return;var t=e.changedTouches[0],dx=t.clientX-sx,dy=t.clientY-sy;sx=null;if(Math.abs(dx)>40&&Math.abs(dx)>Math.abs(dy))show(cur+(dx<0?1:-1))},{passive:true});
+  lbImg.addEventListener("dragstart",function(e){e.preventDefault()});
+
+  var send=$("sendBtn");
+  function build(){
+    var name=$("r-name").value.trim(),yes=$("r-yes").checked;
+    $("attendingBits").hidden=!yes;
+    var msg;
+    if(yes){
+      var ev=[];if($("r-trad").checked)ev.push("Traditional wedding (Thu 17 Dec)");if($("r-church").checked)ev.push("Church wedding and reception (Sat 19 Dec)");
+      msg="RSVP for Grace & Innocent's wedding\nName: "+name+"\nAttending: Yes\nGuests: "+$("r-guests").value+"\nEvents: "+(ev.length?ev.join(", "):"Not sure yet");
+    } else {
+      msg="RSVP for Grace & Innocent's wedding\nName: "+name+"\nAttending: Sorry, I can't make it. Congratulations to the couple!";
+    }
+    send.href="https://wa.me/2348165560574?text="+encodeURIComponent(msg);
+    var ok=name.length>1;send.setAttribute("aria-disabled",ok?"false":"true");
+    $("hint").textContent=ok?"Tap the button, then press send in WhatsApp.":"Enter your name first.";
+  }
+  ["r-name","r-yes","r-no","r-guests","r-trad","r-church"].forEach(function(id){$(id).addEventListener("input",build);$(id).addEventListener("change",build)});
+  $("rsvpForm").addEventListener("submit",function(e){e.preventDefault()});
+  build();
+
+  $("copyBtn").addEventListener("click",function(){
+    var b=this;
+    function sel(){var r=document.createRange();r.selectNodeContents($("phoneNum"));var s=getSelection();s.removeAllRanges();s.addRange(r);b.textContent="Selected"}
+    try{navigator.clipboard.writeText("08165560574").then(function(){b.textContent="Copied"},sel)}catch(err){sel()}
+  });
+})();
+</script>
+
+</body>
+</html>
