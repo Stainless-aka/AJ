@@ -185,9 +185,7 @@ h1 .and{animation:fadeIn 1.2s ease 3.2s both}
     .bleed img{height:116%;margin-top:-8%;animation:par linear both;animation-timeline:view();animation-range:cover}
     @keyframes par{from{transform:translateY(-7%)}to{transform:translateY(7%)}}
     .toast img{animation:par linear both;animation-timeline:view();animation-range:cover;height:116%;top:-8%}
-    .strip button{animation:card linear both;animation-timeline:view(inline);animation-range:entry 0% cover 40%}
-    @keyframes card{from{opacity:.35;transform:scale(.92)}}
-  }
+      }
 }
 @media (prefers-reduced-motion:reduce){
   .curtain{display:none}
@@ -214,7 +212,7 @@ h1 .word{background:linear-gradient(100deg,#b8904a 0%,#e9d7ad 30%,#fff6dc 45%,#e
 
 .arch{position:relative;max-width:520px;margin:0 auto;padding:64px 22px 54px;border:1px solid var(--line);border-radius:999px 999px 6px 6px}
 .arch::before{content:"";position:absolute;inset:8px;border:1px solid rgba(233,215,173,.14);border-radius:999px 999px 2px 2px;pointer-events:none}
-.crest{display:flex;justify-content:center;align-items:baseline;gap:.25em;font-weight:200;font-size:clamp(2.6rem,12vw,3.8rem);letter-spacing:.18em;padding-left:.18em;margin-bottom:18px;
+.crest{display:flex;justify-content:center;align-items:baseline;gap:.25em;font-weight:200;font-size:clamp(2rem,9.5vw,3.4rem);letter-spacing:.14em;padding-left:.14em;margin:14px 0 18px;
   background:linear-gradient(100deg,#b8904a,#f3e2b3 50%,#b8904a);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent}
 .crest i{font-family:var(--serif);font-style:italic;letter-spacing:0;font-size:.8em;-webkit-text-fill-color:var(--orange);color:var(--orange)}
 .crest.small{font-size:1.9rem;margin-bottom:6px}
@@ -242,19 +240,24 @@ h1 .word{background:linear-gradient(100deg,#b8904a 0%,#e9d7ad 30%,#fff6dc 45%,#e
 .sw{width:56px}
 .sw i{width:52px;height:104px;border-radius:999px 999px 4px 4px;box-shadow:0 0 0 1px var(--line),0 0 0 4px var(--black),0 0 0 5px var(--line)}
 @media (prefers-reduced-motion:reduce){h1 .word{animation:none}}
+.cd-block{display:block}
+.cd-sep{width:1px;height:60px;background:var(--gold);opacity:.4;margin:44px auto}
+.credit{margin-top:34px;padding-top:22px;border-top:1px solid var(--line);font-size:.62rem;letter-spacing:.3em;text-transform:uppercase;color:var(--muted);max-width:340px;margin-left:auto;margin-right:auto;line-height:2}
+.credit em{display:block;font-family:var(--serif);font-style:italic;text-transform:none;letter-spacing:0;font-size:1.25rem;color:var(--gold);margin-top:4px}
 </style>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
 <linearGradient id="gg" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="240" y2="0"><stop offset="0" stop-color="#b8904a"/><stop offset=".5" stop-color="#f3e2b3"/><stop offset="1" stop-color="#b8904a"/></linearGradient>
 <symbol id="orn" viewBox="0 0 240 24"><g fill="none" stroke="url(#gg)" stroke-width="1"><path d="M0 12H92M148 12H240"/><path d="M92 12c6 0 10-6 16-6M148 12c-6 0-10-6-16-6M92 12c6 0 10 6 16 6M148 12c-6 0-10 6-16 6"/><path d="M120 2l10 10-10 10-10-10z"/></g><path d="M120 7l5 5-5 5-5-5z" fill="#d4561c"/><circle cx="100" cy="12" r="1.6" fill="#e9d7ad"/><circle cx="140" cy="12" r="1.6" fill="#e9d7ad"/></symbol>
 </defs></svg>
-<div class="curtain" aria-hidden="true"><div class="mono"><span>AJ</span><i>&amp;</i><span>IN</span></div><div class="intro-line"></div><div class="intro-date">XVII · XIX · XII · MMXXVI</div></div>
+<div class="curtain" aria-hidden="true"><div class="mono"><span>AJ</span><i>&amp;</i><span>INNO</span></div><div class="intro-line"></div><div class="intro-date">17 &amp; 19 · 12 · 2026</div></div>
 <button type="button" class="fab" id="fab">RSVP</button>
+
 <header class="hero">
   <img src="img/p-hands.jpg" alt="Grace and Innocent holding hands in black traditional attire">
   <canvas class="dust" id="dust" aria-hidden="true"></canvas>
   <div class="hero-frame h-in" style="--d:.2s" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
-  <div class="hero-top k h-in" style="--d:.3s">AJ · weds · IN</div>
+  <div class="hero-top k h-in" style="--d:.3s">AJ · weds · INNO</div>
   <div class="hero-names">
     <div class="k h-in" style="margin-bottom:18px;--d:0s">The wedding of</div>
     <h1 aria-label="Grace and Innocent"><span class="word" aria-hidden="true"><span class="ch" style="--i:0">G</span><span class="ch" style="--i:1">r</span><span class="ch" style="--i:2">a</span><span class="ch" style="--i:3">c</span><span class="ch" style="--i:4">e</span></span><span class="and" aria-hidden="true">and</span><span class="word" aria-hidden="true"><span class="ch" style="--i:5">I</span><span class="ch" style="--i:6">n</span><span class="ch" style="--i:7">n</span><span class="ch" style="--i:8">o</span><span class="ch" style="--i:9">c</span><span class="ch" style="--i:10">e</span><span class="ch" style="--i:11">n</span><span class="ch" style="--i:12">t</span></span></h1>
@@ -266,7 +269,7 @@ h1 .word{background:linear-gradient(100deg,#b8904a 0%,#e9d7ad 30%,#fff6dc 45%,#e
 <section class="families sec" aria-label="The families">
   <div class="wrap">
    <div class="arch" data-rv>
-    <div class="crest"><span>AJ</span><i>&amp;</i><span>IN</span></div>
+    <div class="crest"><span>AJ</span><i>&amp;</i><span>INNO</span></div>
     <div class="orn" aria-hidden="true"><svg viewBox="0 0 240 24"><use href="#orn"/></svg></div>
     <div class="k" style="margin:22px 0 22px">With joy</div>
     <p data-rv>The families of <em>Late Mr. Ayuba Modu and Mrs. Judith Ayuba</em> and <em>W.O. &amp; Mrs. Godwin Joseph Ogbe (Rtd.)</em> cordially invite you to the solemnization of Holy Matrimony of their children</p>
@@ -280,8 +283,8 @@ h1 .word{background:linear-gradient(100deg,#b8904a 0%,#e9d7ad 30%,#fff6dc 45%,#e
   <div class="wrap">
     <div class="k">The bride &amp; the groom</div>
     <div class="pair">
-      <figure data-rv><div class="archimg"><img loading="lazy" src="img/p-grace.jpg" alt="Grace in a black lace gown and gele"></div><figcaption><span class="k">The bride</span><span class="serif">Grace Ajuma Ayuba</span></figcaption></figure>
-      <figure data-rv><div class="archimg"><img loading="lazy" src="img/p-innocent.jpg" alt="Innocent in black traditional attire"></div><figcaption><span class="k">The groom</span><span class="serif">Innocent Owoichoechi Godwin</span></figcaption></figure>
+      <figure data-rv><div class="archimg"><img decoding="async" src="img/p-grace.jpg" alt="Grace in a black lace gown and gele"></div><figcaption><span class="k">The bride</span><span class="serif">Grace Ajuma Ayuba</span></figcaption></figure>
+      <figure data-rv><div class="archimg"><img decoding="async" src="img/p-innocent.jpg" alt="Innocent in black traditional attire"></div><figcaption><span class="k">The groom</span><span class="serif">Innocent Owoichoechi Godwin</span></figcaption></figure>
     </div>
   </div>
 </section>
@@ -289,33 +292,46 @@ h1 .word{background:linear-gradient(100deg,#b8904a 0%,#e9d7ad 30%,#fff6dc 45%,#e
 <section class="count sec" aria-label="Countdown">
   <div class="wrap">
     <div class="orn" aria-hidden="true"><svg viewBox="0 0 240 24"><use href="#orn"/></svg></div>
-    <div class="k" id="countTitle">Counting down to the traditional wedding</div>
-    <div data-rv class="digits" role="timer" id="countdown">
-      <div class="digit"><b id="cd-d">--</b><span>Days</span></div>
-      <div class="digit"><b id="cd-h">--</b><span>Hours</span></div>
-      <div class="digit"><b id="cd-m">--</b><span>Mins</span></div>
-      <div class="digit"><b id="cd-s">--</b><span>Secs</span></div>
+    <div class="cd-block" data-rv>
+      <div class="k" id="ctTitle">Counting down to the traditional wedding</div>
+      <div class="digits" role="timer" id="ctDigits">
+        <div class="digit"><b id="ct-d">--</b><span>Days</span></div>
+        <div class="digit"><b id="ct-h">--</b><span>Hours</span></div>
+        <div class="digit"><b id="ct-m">--</b><span>Mins</span></div>
+        <div class="digit"><b id="ct-s">--</b><span>Secs</span></div>
+      </div>
+      <div class="count-note serif" id="ctLabel">Thursday 17 December 2026, 10:00 AM (Nigeria time)</div>
     </div>
-    <div data-rv class="count-note serif" id="countLabel">Thursday 17 December 2026, 10:00 AM (Nigeria time)</div>
+    <div class="cd-sep" aria-hidden="true"></div>
+    <div class="cd-block" data-rv>
+      <div class="k" id="ccTitle">Counting down to the church wedding</div>
+      <div class="digits" role="timer" id="ccDigits">
+        <div class="digit"><b id="cc-d">--</b><span>Days</span></div>
+        <div class="digit"><b id="cc-h">--</b><span>Hours</span></div>
+        <div class="digit"><b id="cc-m">--</b><span>Mins</span></div>
+        <div class="digit"><b id="cc-s">--</b><span>Secs</span></div>
+      </div>
+      <div class="count-note serif" id="ccLabel">Saturday 19 December 2026, 8:00 AM (Nigeria time)</div>
+    </div>
   </div>
 </section>
 
 <section class="event sec" aria-label="Traditional wedding">
   <div class="wrap"><div class="framed" data-rv><span class="cn" aria-hidden="true"></span>
     <div class="k">Thursday</div>
-    <div data-rv class="date">17<i>·</i>XII</div>
+    <div data-rv class="date">17<i>·</i>12</div>
     <h2 data-rv>Traditional Wedding</h2>
     <div data-rv class="time">10:00 AM<small>Prompt</small></div>
     <div data-rv class="place">Late Mr. Ayuba Modu's compound, Ondo-Ugboju, Otukpo LGA, Benue State</div>
   </div></div>
 </section>
 
-<div class="bleed"><img loading="lazy" src="img/p-brown.jpg" alt="The couple in coffee brown traditional outfits"></div>
+<div class="bleed"><img decoding="async" src="img/p-brown.jpg" alt="The couple in coffee brown traditional outfits"></div>
 
 <section class="event sec" aria-label="Church wedding">
   <div class="wrap"><div class="framed" data-rv><span class="cn" aria-hidden="true"></span>
     <div class="k">Saturday</div>
-    <div data-rv class="date">19<i>·</i>XII</div>
+    <div data-rv class="date">19<i>·</i>12</div>
     <h2 data-rv>Church Wedding</h2>
     <div data-rv class="time">8:00 AM</div>
     <div data-rv class="place">St. Francis Cathedral, Otukpo, Benue State</div>
@@ -347,15 +363,12 @@ h1 .word{background:linear-gradient(100deg,#b8904a 0%,#e9d7ad 30%,#fff6dc 45%,#e
   <div class="wrap"><div class="k">The two of them</div></div>
   <div class="strip" id="gallery">
     <button type="button" data-src="img/hero.jpg"><img src="img/hero.jpg" alt="Grace and Innocent in black traditional attire"></button>
-    <button type="button" data-src="img/p-print.jpg"><img src="img/p-print.jpg" alt="The couple smiling in matching print shirts"></button>
-    <button type="button" data-src="img/p-lace.jpg"><img loading="lazy" src="img/p-lace.jpg" alt="Grace seated in bronze lace with Innocent behind her"></button>
-    <button type="button" data-src="img/p-suit.jpg"><img loading="lazy" src="img/p-suit.jpg" alt="Innocent in a suit and Grace in a black gown"></button>
-    <button type="button" data-src="img/p-grace.jpg"><img loading="lazy" src="img/p-grace.jpg" alt="Grace in a black lace gown and gele"></button>
-    <button type="button" data-src="img/p-innocent.jpg"><img loading="lazy" src="img/p-innocent.jpg" alt="Innocent in black traditional attire"></button>
-    <button type="button" data-src="img/p-ankara.jpg"><img loading="lazy" src="img/p-ankara.jpg" alt="The couple in green Ankara"></button>
-    <button type="button" data-src="img/p-brown.jpg"><img loading="lazy" src="img/p-brown.jpg" alt="The couple in coffee brown traditional outfits"></button>
-    <button type="button" data-src="img/p-seated.jpg"><img loading="lazy" src="img/p-seated.jpg" alt="The couple posing together in black"></button>
-    <button type="button" data-src="img/p-hands.jpg"><img loading="lazy" src="img/p-hands.jpg" alt="The couple holding hands in black traditional attire"></button>
+    <button type="button" data-src="img/n-hug.jpg"><img src="img/n-hug.jpg" alt="The couple embracing in matching print shirts"></button>
+    <button type="button" data-src="img/p-suit.jpg"><img decoding="async" src="img/p-suit.jpg" alt="Innocent in a suit and Grace in a black gown"></button>
+    <button type="button" data-src="img/p-lace.jpg"><img decoding="async" src="img/p-lace.jpg" alt="Grace seated in bronze lace with Innocent behind her"></button>
+    <button type="button" data-src="img/n-bw-close.jpg"><img decoding="async" src="img/n-bw-close.jpg" alt="Black and white portrait of the couple in print shirts"></button>
+    <button type="button" data-src="img/p-ankara.jpg"><img decoding="async" src="img/p-ankara.jpg" alt="The couple in green Ankara"></button>
+    <button type="button" data-src="img/n-grace-gele.jpg"><img decoding="async" src="img/n-grace-gele.jpg" alt="Grace in a black lace gown and burgundy gele"></button>
   </div>
   <div class="gal-foot">
     <div class="prog" aria-hidden="true"><i id="progBar"></i></div>
@@ -367,7 +380,7 @@ h1 .word{background:linear-gradient(100deg,#b8904a 0%,#e9d7ad 30%,#fff6dc 45%,#e
 </section>
 
 <section class="toast" aria-label="Toast">
-  <img loading="lazy" src="img/p-print.jpg" alt="">
+  <img decoding="async" src="img/p-print.jpg" alt="">
   <div class="wrap">
     <div class="orn" aria-hidden="true"><svg viewBox="0 0 240 24"><use href="#orn"/></svg></div>
     <div class="k">The toast</div>
@@ -411,7 +424,7 @@ h1 .word{background:linear-gradient(100deg,#b8904a 0%,#e9d7ad 30%,#fff6dc 45%,#e
 </section>
 
 <footer>
-  <div class="wrap"><div class="crest small" aria-hidden="true"><span>AJ</span><i>&amp;</i><span>IN</span></div><div class="orn" aria-hidden="true"><svg viewBox="0 0 240 24"><use href="#orn"/></svg></div><span data-rv class="serif">We can't wait to celebrate with you</span><span class="k">AJ · weds · IN · MMXXVI</span></div>
+  <div class="wrap"><div class="crest small" aria-hidden="true"><span>AJ</span><i>&amp;</i><span>INNO</span></div><div class="orn" aria-hidden="true"><svg viewBox="0 0 240 24"><use href="#orn"/></svg></div><span data-rv class="serif">We can't wait to celebrate with you</span><span class="k">AJ · weds · INNO · 2026</span><div class="credit">Designed by Love from <em>Godwin I. Ayuba</em></div></div>
 </footer>
 
 <div class="lb" id="lb" hidden role="dialog" aria-label="Photo viewer"><button type="button" class="x" id="lbClose" aria-label="Close photo">×</button><button type="button" class="nav prev" id="lbPrev" aria-label="Previous photo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M15 5l-7 7 7 7"/></svg></button><img id="lbImg" alt=""><button type="button" class="nav next" id="lbNext" aria-label="Next photo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M9 5l7 7-7 7"/></svg></button><div class="count" id="lbCount"></div></div>
@@ -422,23 +435,27 @@ h1 .word{background:linear-gradient(100deg,#b8904a 0%,#e9d7ad 30%,#fff6dc 45%,#e
   try{if("scrollRestoration" in history)history.scrollRestoration="manual"}catch(e){}
   try{if(location.hash)history.replaceState(null,"",location.pathname+location.search)}catch(e){}
   function toTop(){window.scrollTo(0,0)}
-  toTop();window.addEventListener("load",function(){toTop();setTimeout(toTop,60)});
+  toTop();
   window.addEventListener("pageshow",function(e){if(e.persisted)toTop()});
 
-  var events=[
-    {t:Date.parse("2026-12-17T10:00:00+01:00"),title:"Counting down to the traditional wedding",label:"Thursday 17 December 2026, 10:00 AM (Nigeria time)"},
-    {t:Date.parse("2026-12-19T08:00:00+01:00"),title:"Counting down to the church wedding",label:"Saturday 19 December 2026, 8:00 AM (Nigeria time)"}
+  var timers=[
+    {p:"ct",t:Date.parse("2026-12-17T10:00:00+01:00"),done:"The traditional wedding has taken place"},
+    {p:"cc",t:Date.parse("2026-12-19T08:00:00+01:00"),done:"The church wedding has taken place"}
   ];
   var $=function(id){return document.getElementById(id)};
   function pad(n){return String(n).padStart(2,"0")}
   function tick(){
-    var now=Date.now(),ev=null;
-    for(var i=0;i<events.length;i++){if(events[i].t>now){ev=events[i];break}}
-    if(!ev){$("countTitle").textContent="Grace and Innocent are married";$("countdown").hidden=true;$("countLabel").textContent="Thank you for celebrating with us.";return}
-    var s=Math.floor((ev.t-now)/1000);
-    $("cd-d").textContent=Math.floor(s/86400);$("cd-h").textContent=pad(Math.floor(s%86400/3600));
-    $("cd-m").textContent=pad(Math.floor(s%3600/60));$("cd-s").textContent=pad(s%60);
-    $("countTitle").textContent=ev.title;$("countLabel").textContent=ev.label;
+    var now=Date.now();
+    timers.forEach(function(x){
+      var s=Math.floor((x.t-now)/1000);
+      if(s<=0){
+        if(s>-6*3600){$(x.p+"Title").textContent="Happening today";}
+        else{$(x.p+"Title").textContent=x.done;$(x.p+"Digits").hidden=true;}
+        ["d","h","m","s"].forEach(function(k){$(x.p+"-"+k).textContent="00"});return;
+      }
+      $(x.p+"-d").textContent=Math.floor(s/86400);$(x.p+"-h").textContent=pad(Math.floor(s%86400/3600));
+      $(x.p+"-m").textContent=pad(Math.floor(s%3600/60));$(x.p+"-s").textContent=pad(s%60);
+    });
   }
   tick();setInterval(tick,1000);
 
@@ -451,6 +468,47 @@ h1 .word{background:linear-gradient(100deg,#b8904a 0%,#e9d7ad 30%,#fff6dc 45%,#e
   function fabState(){var y=window.scrollY,h=heroEl.offsetHeight,r=rs.getBoundingClientRect();fab.classList.toggle("on",y>h*0.7&&r.top>window.innerHeight*0.6)}
   window.addEventListener("scroll",fabState,{passive:true});fabState();
   fab.addEventListener("click",function(e){e.preventDefault();rs.scrollIntoView({behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"})});
+
+  // Auto-scroll: starts as soon as the page opens and reaches the end in 2 min 30 s.
+  // It stops for good when the guest scrolls, swipes, taps or presses a key.
+  (function(){
+    var DURATION=150000,t0=0,raf=0,stopped=false,lastMarker=0;
+    var se=document.scrollingElement||document.documentElement;
+    var marker=document.createElement("div");
+    marker.setAttribute("aria-hidden","true");
+    marker.style.cssText="position:absolute;left:0;width:1px;height:1px;pointer-events:none;top:0";
+    document.body.appendChild(marker);
+    function stop(){if(stopped)return;stopped=true;cancelAnimationFrame(raf);
+      window.removeEventListener("wheel",stop,true);window.removeEventListener("keydown",stop,true);
+      window.removeEventListener("touchstart",ts,true);window.removeEventListener("touchmove",tm,true);window.removeEventListener("mousedown",stop,true)}
+    var sy0=null;
+    function ts(e){if(!e.isTrusted)return;sy0=e.touches[0].clientY;stop()}
+    function tm(e){if(!e.isTrusted)return;stop()}
+    window.addEventListener("wheel",function(e){if(e.isTrusted)stop()},{capture:true,passive:true});
+    window.addEventListener("keydown",function(e){if(e.isTrusted)stop()},{capture:true});
+    window.addEventListener("touchstart",ts,{capture:true,passive:true});
+    window.addEventListener("touchmove",tm,{capture:true,passive:true});
+    window.addEventListener("mousedown",function(e){if(e.isTrusted)stop()},{capture:true});
+    function step(t){
+      if(stopped)return;
+      if(!t0)t0=t;
+      var f=Math.min(1,(t-t0)/DURATION);
+      var docH=se.scrollHeight,max=docH-window.innerHeight;
+      if(max>40){
+        // normal case: this page scrolls itself
+        se.scrollTop=f*max;
+        if(se.scrollTop<1&&f>0.02)window.scrollTo(0,f*max);
+      }else if(t-lastMarker>120){
+        // the page is shown at full height inside another page: move the outer view instead
+        lastMarker=t;marker.style.top=Math.round(f*(docH-2))+"px";
+        try{marker.scrollIntoView({block:"center",inline:"nearest",behavior:"instant"})}catch(e){try{marker.scrollIntoView(false)}catch(e2){}}
+      }
+      if(f>=1){stop();return}
+      raf=requestAnimationFrame(step);
+    }
+    raf=requestAnimationFrame(step);
+    document.addEventListener("visibilitychange",function(){if(document.hidden){/* pause: shift start time when back */var hid=performance.now();document.addEventListener("visibilitychange",function back(){if(!document.hidden){t0+=performance.now()-hid;document.removeEventListener("visibilitychange",back)}})}});
+  })();
   var bar=$("progBar");
   function prog(){var m=strip.scrollWidth-strip.clientWidth;var f=m>0?strip.scrollLeft/m:1;bar.style.width=(10+f*90)+"%"}
   strip.addEventListener("scroll",prog,{passive:true});prog();
