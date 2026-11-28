@@ -244,6 +244,11 @@ h1 .word{background:linear-gradient(100deg,#b8904a 0%,#e9d7ad 30%,#fff6dc 45%,#e
 .cd-sep{width:1px;height:60px;background:var(--gold);opacity:.4;margin:44px auto}
 .credit{margin-top:34px;padding-top:22px;border-top:1px solid var(--line);font-size:.62rem;letter-spacing:.3em;text-transform:uppercase;color:var(--muted);max-width:340px;margin-left:auto;margin-right:auto;line-height:2}
 .credit em{display:block;font-family:var(--serif);font-style:italic;text-transform:none;letter-spacing:0;font-size:1.25rem;color:var(--gold);margin-top:4px}
+/* music toggle */
+.mute{position:fixed;z-index:46;left:max(16px,env(safe-area-inset-left,0px));bottom:calc(env(safe-area-inset-bottom,0px) + 16px);width:44px;height:44px;border-radius:50%;border:1px solid var(--gold);background:rgba(11,11,12,.7);color:var(--gold);cursor:pointer;display:flex;align-items:center;justify-content:center;padding:0;-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px)}
+.mute svg{width:18px;height:18px}
+.mute .off{display:none}
+.mute.muted .on{display:none}.mute.muted .off{display:block}
 </style>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
@@ -252,6 +257,8 @@ h1 .word{background:linear-gradient(100deg,#b8904a 0%,#e9d7ad 30%,#fff6dc 45%,#e
 </defs></svg>
 <div class="curtain" aria-hidden="true"><div class="mono"><span>AJ</span><i>&amp;</i><span>INNO</span></div><div class="intro-line"></div><div class="intro-date">17 &amp; 19 · 12 · 2026</div></div>
 <button type="button" class="fab" id="fab">RSVP</button>
+<audio id="song" src="audio/perfect.mp3" loop preload="auto" autoplay playsinline></audio>
+<button type="button" class="mute muted" id="muteBtn" aria-label="Play music" aria-pressed="false"><svg class="on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M4 9v6h4l5 4V5L8 9z"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/></svg><svg class="off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M4 9v6h4l5 4V5L8 9z"/><path d="M17 9l5 6M22 9l-5 6"/></svg></button>
 
 <header class="hero">
   <img src="img/p-hands.jpg" alt="Grace and Innocent holding hands in black traditional attire">
@@ -482,13 +489,13 @@ h1 .word{background:linear-gradient(100deg,#b8904a 0%,#e9d7ad 30%,#fff6dc 45%,#e
       window.removeEventListener("wheel",stop,true);window.removeEventListener("keydown",stop,true);
       window.removeEventListener("touchstart",ts,true);window.removeEventListener("touchmove",tm,true);window.removeEventListener("mousedown",stop,true)}
     var sy0=null;
-    function ts(e){if(!e.isTrusted)return;sy0=e.touches[0].clientY;stop()}
+    function ts(e){if(!e.isTrusted)return;sy0=e.touches[0].clientY}
     function tm(e){if(!e.isTrusted)return;stop()}
     window.addEventListener("wheel",function(e){if(e.isTrusted)stop()},{capture:true,passive:true});
-    window.addEventListener("keydown",function(e){if(e.isTrusted)stop()},{capture:true});
+    window.addEventListener("keydown",function(e){if(e.isTrusted&&!(e.target&&e.target.id==="muteBtn"))stop()},{capture:true});
     window.addEventListener("touchstart",ts,{capture:true,passive:true});
     window.addEventListener("touchmove",tm,{capture:true,passive:true});
-    window.addEventListener("mousedown",function(e){if(e.isTrusted)stop()},{capture:true});
+    window.addEventListener("mousedown",function(e){if(!e.isTrusted)return;var mx=e.clientX,my=e.clientY;function mv(ev){if(Math.abs(ev.clientX-mx)+Math.abs(ev.clientY-my)>8){stop();up()}}function up(){window.removeEventListener("mousemove",mv,true);window.removeEventListener("mouseup",up,true)}window.addEventListener("mousemove",mv,true);window.addEventListener("mouseup",up,true)},{capture:true});
     function step(t){
       if(stopped)return;
       if(!t0)t0=t;
@@ -569,5 +576,24 @@ h1 .word{background:linear-gradient(100deg,#b8904a 0%,#e9d7ad 30%,#fff6dc 45%,#e
 })();
 </script>
 
+<script>
+(function(){
+  // Background music: tries to play on load; browsers that block that start it on the first tap, click, scroll or key.
+  var a=document.getElementById("song"),b=document.getElementById("muteBtn");if(!a||!b)return;
+  a.volume=.6;var userMuted=false;
+  function ui(){var on=!a.paused&&!a.muted;b.classList.toggle("muted",!on);b.setAttribute("aria-pressed",on?"true":"false");b.setAttribute("aria-label",on?"Mute music":"Play music")}
+  function tryPlay(){if(userMuted)return;var p=a.play();if(p&&p.then)p.then(function(){ui();off()},ui);else ui()}
+  var evs=["pointerdown","touchstart","keydown","wheel","scroll"];
+  function kick(e){if(e&&e.target===b)return;tryPlay()}
+  function off(){evs.forEach(function(n){window.removeEventListener(n,kick,true)})}
+  evs.forEach(function(n){window.addEventListener(n,kick,{capture:true,passive:true})});
+  b.addEventListener("click",function(){
+    if(a.paused||a.muted){userMuted=false;a.muted=false;tryPlay()}else{userMuted=true;a.pause();off();ui()}
+  });
+  a.addEventListener("play",ui);a.addEventListener("pause",ui);
+  a.addEventListener("error",function(){b.hidden=true;off()});
+  tryPlay();
+})();
+</script>
 </body>
 </html>
