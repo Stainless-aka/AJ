@@ -244,11 +244,12 @@ h1 .word{background:linear-gradient(100deg,#b8904a 0%,#e9d7ad 30%,#fff6dc 45%,#e
 .cd-sep{width:1px;height:60px;background:var(--gold);opacity:.4;margin:44px auto}
 .credit{margin-top:34px;padding-top:22px;border-top:1px solid var(--line);font-size:.62rem;letter-spacing:.3em;text-transform:uppercase;color:var(--muted);max-width:340px;margin-left:auto;margin-right:auto;line-height:2}
 .credit em{display:block;font-family:var(--serif);font-style:italic;text-transform:none;letter-spacing:0;font-size:1.25rem;color:var(--gold);margin-top:4px}
-/* music toggle */
-.mute{position:fixed;z-index:46;left:max(16px,env(safe-area-inset-left,0px));bottom:calc(env(safe-area-inset-bottom,0px) + 16px);width:44px;height:44px;border-radius:50%;border:1px solid var(--gold);background:rgba(11,11,12,.7);color:var(--gold);cursor:pointer;display:flex;align-items:center;justify-content:center;padding:0;-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px)}
-.mute svg{width:18px;height:18px}
-.mute .off{display:none}
-.mute.muted .on{display:none}.mute.muted .off{display:block}
+/* tap-to-open splash (only shown when the browser blocks sound until a tap) */
+.splash{position:fixed;inset:0;z-index:120;background:var(--black);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:26px;text-align:center;padding:24px;cursor:pointer;transition:opacity .6s,visibility .6s}
+.splash.gone{opacity:0;visibility:hidden;pointer-events:none}
+.splash .crest{margin:0}
+.splash .k{color:var(--gold-dim)}
+.splash .btn{pointer-events:none}
 </style>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
@@ -257,8 +258,8 @@ h1 .word{background:linear-gradient(100deg,#b8904a 0%,#e9d7ad 30%,#fff6dc 45%,#e
 </defs></svg>
 <div class="curtain" aria-hidden="true"><div class="mono"><span>AJ</span><i>&amp;</i><span>INNO</span></div><div class="intro-line"></div><div class="intro-date">17 &amp; 19 · 12 · 2026</div></div>
 <button type="button" class="fab" id="fab">RSVP</button>
-<audio id="song" src="audio/perfect.mp3" loop preload="auto" autoplay playsinline></audio>
-<button type="button" class="mute muted" id="muteBtn" aria-label="Play music" aria-pressed="false"><svg class="on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M4 9v6h4l5 4V5L8 9z"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/></svg><svg class="off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M4 9v6h4l5 4V5L8 9z"/><path d="M17 9l5 6M22 9l-5 6"/></svg></button>
+<audio id="song" src="audio/perfect.mp3" preload="auto" playsinline></audio>
+<div class="splash" id="splash" role="button" tabindex="0" aria-label="Tap to open the invitation"><div class="crest"><span>AJ</span><i>&amp;</i><span>INNO</span></div><div class="k">17 &amp; 19 · 12 · 2026</div><span class="btn">Tap to open the invitation</span></div>
 
 <header class="hero">
   <img src="img/p-hands.jpg" alt="Grace and Innocent holding hands in black traditional attire">
@@ -370,12 +371,10 @@ h1 .word{background:linear-gradient(100deg,#b8904a 0%,#e9d7ad 30%,#fff6dc 45%,#e
   <div class="wrap"><div class="k">The two of them</div></div>
   <div class="strip" id="gallery">
     <button type="button" data-src="img/hero.jpg"><img src="img/hero.jpg" alt="Grace and Innocent in black traditional attire"></button>
-    <button type="button" data-src="img/n-hug.jpg"><img src="img/n-hug.jpg" alt="The couple embracing in matching print shirts"></button>
     <button type="button" data-src="img/p-suit.jpg"><img decoding="async" src="img/p-suit.jpg" alt="Innocent in a suit and Grace in a black gown"></button>
     <button type="button" data-src="img/p-lace.jpg"><img decoding="async" src="img/p-lace.jpg" alt="Grace seated in bronze lace with Innocent behind her"></button>
-    <button type="button" data-src="img/n-bw-close.jpg"><img decoding="async" src="img/n-bw-close.jpg" alt="Black and white portrait of the couple in print shirts"></button>
     <button type="button" data-src="img/p-ankara.jpg"><img decoding="async" src="img/p-ankara.jpg" alt="The couple in green Ankara"></button>
-    <button type="button" data-src="img/n-grace-gele.jpg"><img decoding="async" src="img/n-grace-gele.jpg" alt="Grace in a black lace gown and burgundy gele"></button>
+    <button type="button" data-src="img/p-seated.jpg"><img decoding="async" src="img/p-seated.jpg" alt="Grace and Innocent seated together"></button>
   </div>
   <div class="gal-foot">
     <div class="prog" aria-hidden="true"><i id="progBar"></i></div>
@@ -476,45 +475,50 @@ h1 .word{background:linear-gradient(100deg,#b8904a 0%,#e9d7ad 30%,#fff6dc 45%,#e
   window.addEventListener("scroll",fabState,{passive:true});fabState();
   fab.addEventListener("click",function(e){e.preventDefault();rs.scrollIntoView({behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"})});
 
-  // Auto-scroll: starts as soon as the page opens and reaches the end in 2 min 30 s.
-  // It stops for good when the guest scrolls, swipes, taps or presses a key.
+  // Auto-scroll + music: both start together (straight away if the browser allows sound,
+  // otherwise on the "Tap to open" splash). The guest's next touch, scroll or key stops both.
+  // The music only plays again, from the start, after a page refresh.
   (function(){
-    var DURATION=150000,t0=0,raf=0,stopped=false,lastMarker=0;
+    var DURATION=150000,t0=0,raf=0,started=false,stopped=false,lastMarker=0,startedAt=0;
     var se=document.scrollingElement||document.documentElement;
+    var song=document.getElementById("song"),splash=document.getElementById("splash");
     var marker=document.createElement("div");
     marker.setAttribute("aria-hidden","true");
     marker.style.cssText="position:absolute;left:0;width:1px;height:1px;pointer-events:none;top:0";
     document.body.appendChild(marker);
+    var evs=["touchstart","mousedown","wheel","keydown"];
+    function onUser(e){if(!e.isTrusted)return;if(performance.now()-startedAt<400)return;stop()}
     function stop(){if(stopped)return;stopped=true;cancelAnimationFrame(raf);
-      window.removeEventListener("wheel",stop,true);window.removeEventListener("keydown",stop,true);
-      window.removeEventListener("touchstart",ts,true);window.removeEventListener("touchmove",tm,true);window.removeEventListener("mousedown",stop,true)}
-    var sy0=null;
-    function ts(e){if(!e.isTrusted)return;sy0=e.touches[0].clientY}
-    function tm(e){if(!e.isTrusted)return;stop()}
-    window.addEventListener("wheel",function(e){if(e.isTrusted)stop()},{capture:true,passive:true});
-    window.addEventListener("keydown",function(e){if(e.isTrusted&&!(e.target&&e.target.id==="muteBtn"))stop()},{capture:true});
-    window.addEventListener("touchstart",ts,{capture:true,passive:true});
-    window.addEventListener("touchmove",tm,{capture:true,passive:true});
-    window.addEventListener("mousedown",function(e){if(!e.isTrusted)return;var mx=e.clientX,my=e.clientY;function mv(ev){if(Math.abs(ev.clientX-mx)+Math.abs(ev.clientY-my)>8){stop();up()}}function up(){window.removeEventListener("mousemove",mv,true);window.removeEventListener("mouseup",up,true)}window.addEventListener("mousemove",mv,true);window.addEventListener("mouseup",up,true)},{capture:true});
+      if(song){try{song.pause()}catch(e){}}
+      evs.forEach(function(n){window.removeEventListener(n,onUser,true)})}
     function step(t){
       if(stopped)return;
       if(!t0)t0=t;
       var f=Math.min(1,(t-t0)/DURATION);
       var docH=se.scrollHeight,max=docH-window.innerHeight;
       if(max>40){
-        // normal case: this page scrolls itself
         se.scrollTop=f*max;
         if(se.scrollTop<1&&f>0.02)window.scrollTo(0,f*max);
       }else if(t-lastMarker>120){
-        // the page is shown at full height inside another page: move the outer view instead
         lastMarker=t;marker.style.top=Math.round(f*(docH-2))+"px";
         try{marker.scrollIntoView({block:"center",inline:"nearest",behavior:"instant"})}catch(e){try{marker.scrollIntoView(false)}catch(e2){}}
       }
-      if(f>=1){stop();return}
+      if(f>=1){cancelAnimationFrame(raf);return} // reached the end: scrolling ends, music keeps going until a touch
       raf=requestAnimationFrame(step);
     }
-    raf=requestAnimationFrame(step);
-    document.addEventListener("visibilitychange",function(){if(document.hidden){/* pause: shift start time when back */var hid=performance.now();document.addEventListener("visibilitychange",function back(){if(!document.hidden){t0+=performance.now()-hid;document.removeEventListener("visibilitychange",back)}})}});
+    function go(){if(started)return;started=true;startedAt=performance.now();
+      if(splash)splash.classList.add("gone");
+      evs.forEach(function(n){window.addEventListener(n,onUser,{capture:true,passive:true})});
+      raf=requestAnimationFrame(step)}
+    function playSong(){if(!song)return Promise.reject();song.muted=false;song.volume=1;try{song.currentTime=0}catch(e){}
+      var p=song.play();return p&&p.then?p:Promise.resolve()}
+    // try sound straight away; if the browser allows it, skip the splash
+    var noSong=false;
+    if(song)song.addEventListener("error",function(){noSong=true;go()});
+    playSong().then(go,function(){if(noSong)go()});
+    function openTap(e){if(e)e.preventDefault();if(started)return;playSong().catch(function(){});go()}
+    if(splash){splash.addEventListener("click",openTap);splash.addEventListener("keydown",function(e){if(e.key==="Enter"||e.key===" ")openTap(e)})}
+    document.addEventListener("visibilitychange",function(){if(document.hidden){var hid=performance.now();document.addEventListener("visibilitychange",function back(){if(!document.hidden){t0+=performance.now()-hid;document.removeEventListener("visibilitychange",back)}})}});
   })();
   var bar=$("progBar");
   function prog(){var m=strip.scrollWidth-strip.clientWidth;var f=m>0?strip.scrollLeft/m:1;bar.style.width=(10+f*90)+"%"}
@@ -576,24 +580,5 @@ h1 .word{background:linear-gradient(100deg,#b8904a 0%,#e9d7ad 30%,#fff6dc 45%,#e
 })();
 </script>
 
-<script>
-(function(){
-  // Background music: tries to play on load; browsers that block that start it on the first tap, click, scroll or key.
-  var a=document.getElementById("song"),b=document.getElementById("muteBtn");if(!a||!b)return;
-  a.volume=.6;var userMuted=false;
-  function ui(){var on=!a.paused&&!a.muted;b.classList.toggle("muted",!on);b.setAttribute("aria-pressed",on?"true":"false");b.setAttribute("aria-label",on?"Mute music":"Play music")}
-  function tryPlay(){if(userMuted)return;var p=a.play();if(p&&p.then)p.then(function(){ui();off()},ui);else ui()}
-  var evs=["pointerdown","touchstart","keydown","wheel","scroll"];
-  function kick(e){if(e&&e.target===b)return;tryPlay()}
-  function off(){evs.forEach(function(n){window.removeEventListener(n,kick,true)})}
-  evs.forEach(function(n){window.addEventListener(n,kick,{capture:true,passive:true})});
-  b.addEventListener("click",function(){
-    if(a.paused||a.muted){userMuted=false;a.muted=false;tryPlay()}else{userMuted=true;a.pause();off();ui()}
-  });
-  a.addEventListener("play",ui);a.addEventListener("pause",ui);
-  a.addEventListener("error",function(){b.hidden=true;off()});
-  tryPlay();
-})();
-</script>
 </body>
 </html>
